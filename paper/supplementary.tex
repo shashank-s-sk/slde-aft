@@ -268,7 +268,7 @@ cross-document analyses, and the closed-loop experiments in the
 Supplementary Material, were pre-registered with primary metrics and
 decision rules. Each pre-registration is a public commit whose timestamp
 precedes its first result, and for DocRED and BioRED the extraction logs
-also start after it (Supplementary Table~S19). The rule comparison fixed
+also start after it (Supplementary Table~S22). The rule comparison fixed
 $F_1$ at each rule's own selected threshold as primary in advance, but
 committed that together with its first results, so its order cannot be
 verified; its fixed-threshold comparison
@@ -418,8 +418,8 @@ per-rule tables are in Supplementary Section~S2.
 ceiling and reduces correctly to $C(t)=A(t)$ when $m(t)=0$, but its
 admitted set is identical to R2's on both datasets ($F_1$ difference
 CI exactly $[0,0]$), because no observed contested-slot score comes
-near the threshold (maximum $0.581$ against a selected $\tau=0.73$ on
-dataset A). R6, tested afterwards as an exploratory check, degenerates
+near the threshold (maximum $0.581$ on dataset A and $0.606$ on B,
+against a selected $\tau=0.73$ on both). R6, tested afterwards as an exploratory check, degenerates
 to $C(t)=1$ for every uncontested slot (495 of 495 such rows in dataset
 A), and its $F_1$ is significantly below R2's on dataset A (95\% CI
 $[-0.087, -0.012]$) and not significantly different on B. Any
@@ -538,7 +538,7 @@ Section~\ref{sec:s5}.
 \centering
 \caption{Five-seed ablation results at $N=20$ and $N=50$: mean (SD)
 and paired comparisons with the full pipeline (the thirty-seed $N=50$
-result is in the main text's thirty-seed ablation table).}
+result is in Table~\ref{tab:ablation-n50}).}
 \label{tab:s3-ablation-full}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lll@{}}
@@ -575,7 +575,7 @@ not scored.
 \label{sec:s5}
 
 \textbf{The results in this section are superseded by the leakage-free,
-pre-registered evaluation in the main text (Automated Fine-Tuning Evaluation), which is
+pre-registered evaluation in Section~\ref{sec:results-finetuning} (Automated Fine-Tuning Evaluation), which is
 negative, and are not a current finding.} They selected hyperparameters
 and then tested significance on the same 8-product test set.
 
@@ -588,7 +588,8 @@ fine-tuning data, and excludes 2 of the 10. There was no independent
 validation split separating selection from confirmation. The fix was
 pre-registered (select on the 200-product superset's 20-product
 validation split, confirm once on its untouched 40-product test split)
-and executed as the leakage-free evaluation of the main text, with a
+and executed as the leakage-free evaluation of
+Section~\ref{sec:results-finetuning}, with a
 leakage-guard unit test
 (\texttt{tests/test\_dec027\_leakage\_guard.py}) that aborts training
 before any GPU time is spent if a held-out product appears in the
@@ -624,7 +625,7 @@ differ significantly ($+0.020$, $[-0.045,0.085]$, $p=0.446$).
 
 \begin{table}[htbp]
 \centering
-\caption{Five-seed fine-tuning results on the earlier 8-product test set, with hyperparameters tuned on that same test set (historical; superseded by the negative result in the main text's leakage-free fine-tuning table).}
+\caption{Five-seed fine-tuning results on the earlier 8-product test set, with hyperparameters tuned on that same test set (historical; superseded by the negative result in the leakage-free fine-tuning table, Table~\ref{tab:finetune-dec027}).}
 \label{tab:finetune-5seed}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lrrrrrr@{}}
@@ -650,7 +651,7 @@ Base model & 0.137 & --- & --- & --- & --- & --- \\
 \centering
 \includegraphics[width=0.9\linewidth]{fig_finetuning.pdf}
 \caption{Earlier, tuning-leakage-affected fine-tuning exploration
-(superseded; the main text's leakage-free fine-tuning table is the headline result). (a) Precision, recall, and $F_1$ against training
+(superseded; the leakage-free fine-tuning table, Table~\ref{tab:finetune-dec027}, is the headline result). (a) Precision, recall, and $F_1$ against training
 epochs (seed 42). (b) Test $F_1$ per seed for the 3- and 5-epoch
 configurations; the dashed line marks the base model.}
 \label{fig:finetuning}
@@ -865,15 +866,15 @@ PKB, gold-alias key (R3, oracle) & 0.406 & 0.003 & 0.005 & 69 & 28 \\
 On 500 BioRED abstracts, extracting from every sentence, aggregation
 lowered $F_1$ relative to no aggregation for both the pipeline's
 extractor and the external baseline (Table~\ref{tab:biored-results}).
-With Llama-3.1-8B, R2 was $0.041$ below no aggregation (95\% CI
+With Llama-3.1-8B, R2 was $0.040$ below no aggregation (95\% CI
 $[-0.049, -0.033]$); with DeepSeek-V3.2 it was $0.064$ below
 ($[-0.078, -0.052]$). The two extractors had almost the same recall
 without aggregation ($0.096$ and $0.097$), but DeepSeek-V3.2 was nearly
 twice as precise ($0.069$ against $0.036$). Only 0.75\% of gold facts
 (Llama-3.1-8B) and 1.35\% (DeepSeek-V3.2) were recovered from two or more
 sentences (corroborated: 0.73\% and 1.35\%), against 35.1\% whose concepts are co-mentioned in two or more
-sentences; the difference between the extractors was significant
-($+0.0059$, 95\% CI $[0.0021, 0.0098]$). Unlike on DocRED, 96.6\%
+sentences; the difference between the extractors in the corroborated
+share was significant ($+0.0061$, 95\% CI $[0.0024, 0.0100]$). Unlike on DocRED, 96.6\%
 (Llama-3.1-8B) and 100\% (DeepSeek-V3.2) of extracted triples used a
 valid relation type.
 % [EVID-047]
@@ -1572,10 +1573,11 @@ locked context.
 
 On a gold-labelled snapshot of 657 product-domain triples,
 conflict-adjusted scoring increased $F_1$ by $0.043$ relative to
-unadjusted Noisy-OR support (single run). This compares two forms of
-the same rule; it is not a comparison with a no-aggregation or
-max-merge baseline. On the 117 triples with at least one competing
-value, $F_1$ decreased from $0.185$ to $0.167$; only 9 of these 117
+unadjusted Noisy-OR support (single run; descriptive, with no interval
+or test). This compares two forms of the same rule; it is not a
+comparison with a no-aggregation or max-merge baseline. On the 117
+triples with at least one competing value, $F_1$ decreased from $0.185$
+to $0.167$ (same run; descriptive); only 9 of these 117
 triples were correct (Section~\ref{sec:results-errors})
 % [EVID-014]
 . For single-valued predicates (12 of 13), a slot with a competing
@@ -1670,7 +1672,8 @@ Unstructured observations only (removed) & 31 & 0.0 (0.0) \\
 
 Across the four iterations of the 50-product run, LLM-only extraction
 $F_1$ on the training products was $0.367$, $0.368$, $0.289$, and $0.418$
-and did not increase monotonically (Supplementary Section~S8).
+and did not increase monotonically (single run; descriptive, with no
+interval or test; Supplementary Section~S8).
 % [EVID-013]
 
 \subsection{Module-Level Ablation Study}
@@ -1685,12 +1688,8 @@ raise statistical power, with the design otherwise unchanged.
 Neither variant differed significantly from the full pipeline in
 held-out test $F_1$. Removing the feedback controller lowered it by
 $0.032$ (95\% CI $[-0.090, 0.023]$, $p=0.28$). Removing the Noisy-OR PKB
-raised it by $0.034$ ($[-0.010, 0.082]$, $p=0.16$): the point estimate
-favours removing the PKB, and the interval only just includes zero. This
-agrees with the offline replay, in which max-merge matched or exceeded
-the Noisy-OR rule (the main text's empirical validation of the rule), and with
-the rival ceiling, which blocks contested single-valued slots that
-max-merge admits. On this evidence the paper cannot claim that the
+raised it by $0.034$ ($[-0.010, 0.082]$, $p=0.16$), an interval that
+includes zero. On this evidence the paper cannot claim that the
 probabilistic knowledge base improves held-out $F_1$.
 % [EVID-045; EVID-041]
 
@@ -1711,7 +1710,9 @@ $d=0.53$, an absolute difference of $0.070$--$0.086$ $F_1$ at the
 observed variance, against about $0.29$ at five seeds. The null
 therefore rules out an effect of either component of roughly $0.08$
 $F_1$ or larger, but not smaller effects. The earlier
-five-seed runs at $N=20$ and $N=50$ point the same way (Supplementary
+five-seed runs at $N=20$ and $N=50$ were also null at both scales (all
+$p \ge 0.31$), and the feedback controller's difference changed sign
+between them ($+0.142$ at $N=20$, $-0.045$ at $N=50$; Supplementary
 Section~S4).
 % [EVID-045; EVID-020; EVID-039]
 
@@ -1791,9 +1792,11 @@ Fine-tuned, seed 46 & 0.704 & 0.425 & 0.530 \\
 The pre-registered primary test, a paired bootstrap of the mean
 per-product $F_1$ difference (fine-tuned minus base, averaged over the
 five seeds) over the 40 test products with 10,000 resamples, gives
-$-0.021$, 95\% CI $[-0.042, -0.003]$. The interval excludes zero on the
-negative side, and the pre-registered positive criterion (CI excluding
-zero \emph{and} a point estimate $\ge 0.03$) is not met. This is a
+$-0.021$, 95\% CI $[-0.042, -0.003]$. The test was pre-registered as a
+decision rule on this interval, not as a significance test: positive
+only if the CI excludes zero \emph{and} the point estimate is at least
+$0.03$, the pre-registered minimum effect of interest. The interval
+excludes zero on the negative side, so the criterion is not met. This is a
 negative result on the primary, pre-registered fine-tuning test, and it
 supersedes the earlier exploration.
 % [EVID-044]
@@ -1825,7 +1828,9 @@ run, a fifth iteration was run with the base extractor (control) and
 with the fine-tuned model (treatment; Table~\ref{tab:closedloop}).
 Relative to the starting state, $F_1$ decreased by $0.008$ in the control
 arm and by less than $0.001$ in the treatment arm, and the treatment
-added 24 net new above-threshold triples against 5 for the control. The
+added 24 net new above-threshold triples against 5 for the control.
+Each arm is a single run, so no confidence interval or significance
+test is possible, and these differences are descriptive. The
 treatment used a single seed (43, the best of three in the standalone
 evaluation), and the arms differ in model family (a Llama-3.1-8B control
 against a QLoRA adapter on Mistral-7B), so the difference cannot be
