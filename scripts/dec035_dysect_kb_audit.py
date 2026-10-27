@@ -54,6 +54,11 @@ def source_doc(trail):
 
 def main(root, out_path=None):
     s = collections.Counter()
+    # Record zero counts explicitly, so a category that never occurs (e.g.
+    # the mutual-exclusion division) appears in the output as 0.
+    for k in ("has_stored", "stored_eq_repeat_counted_cnor", "stored_eq_1_trusted_or_seed",
+              "mutex_division_fired", "stored_differs_nonintegral_k(stale)"):
+        s[k] = 0
     conf_obs = collections.Counter()
     src_obs = collections.Counter()
     concepts_rep, concepts_dedup = set(), set()

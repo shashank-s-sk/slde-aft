@@ -1,0 +1,53 @@
+{
+  "status": "descriptive, not pre-registered",
+  "annotation_rates": {
+    "docred": 0.5016748942172073,
+    "biored": 0.3505911129229515
+  },
+  "arms": {
+    "docred/llama/document": {
+      "docs_complete": 845,
+      "docs_unparsable": 107,
+      "docs_parsed": 738,
+      "gold_facts_parsed": 9942,
+      "recall": 0.05974652987326494,
+      "g2_verified": 48,
+      "g2_verified_share": 0.004828002414001207,
+      "rho": 0.009623767243793655,
+      "gap_R3": -0.04824095955491925
+    },
+    "docred/deepseek/document": {
+      "docs_complete": 845,
+      "docs_unparsable": 1,
+      "docs_parsed": 844,
+      "gold_facts_parsed": 11335,
+      "recall": 0.18200264666960742,
+      "g2_verified": 111,
+      "g2_verified_share": 0.009792677547419497,
+      "rho": 0.01951996733402333,
+      "gap_R3": -0.16041114053727984
+    },
+    "biored/llama/document": {
+      "docs_complete": 500,
+      "docs_unparsable": 94,
+      "docs_parsed": 406,
+      "gold_facts_parsed": 3740,
+      "recall": 0.05588235294117647,
+      "g2_verified": 37,
+      "g2_verified_share": 0.009893048128342246,
+      "rho": 0.028218194254445966,
+      "gap_R3": -0.029657205417687696
+    },
+    "biored/deepseek/document": {
+      "docs_complete": 500,
+      "docs_unparsable": 3,
+      "docs_parsed": 497,
+      "gold_facts_parsed": 4875,
+      "recall": 0.08943589743589743,
+      "g2_verified": 152,
+      "g2_verified_share": 0.03117948717948718,
+      "rho": 0.0889340488968396,
+      "gap_R3": -0.026204692010534436
+    }
+  }
+}

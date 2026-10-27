@@ -1737,7 +1737,7 @@ Without PKB (max-merge) & 0.398 (0.163) & $+0.034\ [-0.010, 0.082]$ & $1.43$ & 0
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-% [EVID-045; scripts/dec029_analyze.py]
+% [EVID-045; scripts/dec029_analyze.py (retry-inclusive); outputs/dec029_ablation_extended/first_pass_analysis.json (scripts/dec029_first_pass.py)]
 \end{table}
 
 \subsection{Automated Fine-Tuning Evaluation}
@@ -1910,7 +1910,7 @@ Hallucinated, admitted & (laptop device, has\_color, green), 0.96 & Generic subj
 Conflicting (all wrong) & TechNova Smartphone Pro 1: battery 8, 10, 12, 14, 18\,h; 0.14--0.19 & The product does not exist: it is the prompt's own example, copied into outputs for other products. The penalty blocks all five. \\
 Conflicting (correct blocked) & (TechNova Laptop Air 17, made\_of\_material, aluminum), 0.486 & A reworded duplicate, ``aluminum construction'', counts as a rival, so the ceiling blocks the correct value. \\
 Score near threshold & (Priced at 299 USD, has\_price\_usd, 299), 0.899 & A sentence fragment is used as the subject, so the triple is wrong, yet it is admitted 0.019 above $\tau$. \\
-Relation-type ambiguity & BioRED: (Apomorphine, Association, Parkinson's disease); gold Negative\_Correlation & Right concept pair, wrong relation type; 811 such Llama predictions on BioRED. \\
+Relation-type ambiguity & BioRED: (Apomorphine, Association, Parkinson's disease); gold Negative\_Correlation & Right concept pair, wrong relation type; 695 such distinct Llama predictions on BioRED. \\
 Missed corroboration & DocRED: (Paul Charles Morphy, date of death, 1884), gold evidence in sentences 0 and 17 & Recovered from sentence 17 only; from sentence 0 the model output ``place of death: July 10, 1884''. \\
 Repeat admitted & DocRED: (Dollar General, has part, stores), twice in one sentence & R2 counts the repeat as corroboration and admits a wrong triple; R3 rejects it. \\
 Boundary error & CaRB: predicted (all households, were made up of, individuals); gold subject ``32.7\% of all households'' & The quantifier is dropped, so the match fails. \\
@@ -1947,7 +1947,7 @@ wrong relation.
 % [outputs/dec031_docred; EVID-046]
 
 Third, schema errors rather than entity errors dominate on real text:
-on BioRED the pipeline's extractor produced 811 triples that connect a
+on BioRED the pipeline's extractor produced 695 distinct triples that connect a
 correct gold concept pair with the wrong relation type, against 473
 fully correct facts.
 % [outputs/dec032_biored; EVID-047]

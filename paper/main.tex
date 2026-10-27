@@ -487,14 +487,14 @@ nearly twice as precise ($0.069$ against $0.036$); 0.75\% and 1.35\% of
 gold facts were recovered from two or more sentences (corroborated: 0.73\%
 and 1.35\%; difference in the corroborated share $+0.0061$,
 $[0.0024,\allowbreak 0.0100]$). Many errors were
-schema errors, not entity errors: Llama-3.1-8B produced 811 triples that
+schema errors, not entity errors: Llama-3.1-8B produced 695 distinct triples that
 connect a correct gold concept pair with the wrong relation type, against
 473 fully correct facts (Supplementary Section~S16). Distinct-source
 counting on both corpora is reported in
 Section~\ref{sec:formal-analysis-empirical}; per-method counts, the
 evidence-only setting, and whole-abstract extraction are in
 Supplementary Section~S7.
-% [EVID-046; EVID-047; EVID-048; Decision log.md, DEC-031, DEC-032]
+% [EVID-046; EVID-047; EVID-048; Decision log.md, DEC-031, DEC-032; outputs/dec032_biored/wrong_relation_count.json (scripts/dec032_wrong_relation.py); outputs/dec033_protocol/analysis_result.json comparisons]
 
 \subsubsection{Document-Level and Stronger Extractors}
 \label{sec:results-protocol}
@@ -702,7 +702,7 @@ $[-0.011,\allowbreak 0.016]$) nor its $F_1$ ($-0.0004$, $[-0.0012,\allowbreak 0.
 Across documents, requiring two documents raised precision in three of
 four cells (Section~\ref{sec:results-crossdoc}). The gains came with
 lower or unchanged recall.
-% [EVID-046; EVID-047; EVID-054]
+% [EVID-046; EVID-047; EVID-054; outputs/dec031_docred/precision_ci.json (scripts/dec031_precision_ci.py)]
 
 \subsection{The Rule in DySECT's Released System}
 \label{sec:results-dysect}
@@ -727,7 +727,7 @@ recall. DySECT's released data-preparation script also places 78 of the
 100 documents used to build its knowledge base among its 500 evaluation
 documents, a property of the released code, not a claim about the runs
 its paper reports.
-% [Decision log.md, DEC-035, DEC-035b; EVID-050; EVID-051; scripts/dec035_dysect_kb_audit.py; scripts/dec035b_dysect_stepA.py; outputs/dec035/]
+% [Decision log.md, DEC-035, DEC-035b; EVID-050; EVID-051; scripts/dec035_dysect_kb_audit.py; scripts/dec035b_dysect_stepA.py; outputs/dec035/ (mutex_division_fired = 0)]
 
 % ------------------------------------------------------------------
 \section{Discussion}
@@ -836,7 +836,7 @@ pre-registered). The check's pre-registered rules overlap for
 DeepSeek-V3.2 at document level on BioRED, which meets both the
 ``stands'' rule and an example given for a partial outcome; it is
 reported as standing with partial relief.
-% [EVID-046; EVID-048; Decision log.md, DEC-033]
+% [EVID-046; EVID-048; Decision log.md, DEC-033; outputs/dec033_protocol/parsed_only_descriptive.json (scripts/dec033_parsed_only.py)]
 
 \paragraph{The extractors.} Llama-3.1-8B-Instruct scored $F_1=0.467$ on
 CaRB against $0.571$ for DeepSeek-V3.2 and was below all four external

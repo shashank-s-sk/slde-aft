@@ -1,0 +1,14 @@
+{
+  "definition": "DEC-032 descriptive error count (zero API cost): BioRED predictions\nthat connect a correct gold concept pair with the wrong relation type.\n\nDefinition (the only one computed). A predicted triple of the\nsentence-level run counts as \"correct concept pair, wrong relation type\"\nwhen, for the abstract it was extracted from:\n  (a) its predicate is one of BioRED's eight relation types;\n  (b) its subject and object match the annotated mentions of the two\n      concepts of some gold fact, in either order, using the primary\n      (alias) evaluator's mention matching (dec031 normalize_b); and\n  (c) it matches no gold fact under the primary evaluator, i.e. no gold\n      fact links that concept pair with that relation type.\nTriples are counted once per abstract after the evaluator's own\nnormalisation (normalize_b(subject), normalize_text(predicate),\nnormalize_b(object)), the same deduplication the evaluator applies to\npredictions. The comparison figure, correct facts, is the primary\nevaluator's true-positive count of the no-aggregation arm (distinct gold\nfacts matched).",
+  "unit": "sentence",
+  "models": {
+    "llama": {
+      "correct_concept_pair_wrong_relation": 695,
+      "correct_facts": 473
+    },
+    "deepseek": {
+      "correct_concept_pair_wrong_relation": 309,
+      "correct_facts": 475
+    }
+  }
+}
