@@ -417,7 +417,7 @@ per-rule tables are in Supplementary Section~S2.
 \paragraph{Two corrections that do not help.} R4 removes the algebraic
 ceiling and reduces correctly to $C(t)=A(t)$ when $m(t)=0$, but its
 admitted set is identical to R2's on both datasets ($F_1$ difference
-CI exactly $[0,0]$), because no observed contested-slot score comes
+CI exactly $[0, 0]$), because no observed contested-slot score comes
 near the threshold (maximum $0.581$ on dataset A and $0.606$ on B,
 against a selected $\tau=0.73$ on both). R6, tested afterwards as an exploratory check, degenerates
 to $C(t)=1$ for every uncontested slot (495 of 495 such rows in dataset
@@ -465,21 +465,21 @@ B & Llama-3.1-8B (rerun) & $+0.013$ $[0.000, 0.033]$ & $+0.020$ $[0.004, 0.044]$
 \label{sec:formal-analysis-complexity}
 
 The production candidate-acceptance path is empirically $O(N)$ per call
-and $O(N^2)$ cumulative over $N$ accumulated observations
+and $O(N^2)$ cumulative over $N$ accumulated observations%
 % [EVID-036]
 , caused by a linear scan over every previously accepted candidate in
 \texttt{src/pkb\_instrumentation.accepted\_slot\_keys} on every new
 observation -- measured at $72.7\times$ latency growth for $80\times$
-more observations
+more observations%
 % [EVID-036]
 . An indexed alternative (same aggregation mathematics, keyed by
 normalized (subject, predicate) slot rather than scanned linearly)
-achieves $O(1)$ per call and $O(N)$ cumulative
+achieves $O(1)$ per call and $O(N)$ cumulative%
 % [EVID-036]
 ; it was implemented illustratively but not wired into the evaluated
 system. This is not a limiting factor at the scale evaluated in this
 paper ($N$ in the hundreds, the main text's Experimental Setup section), where
-LLM API latency dominates wall-clock time
+LLM API latency dominates wall-clock time%
 % [EVID-036, cross-referenced against DEC-008's linear end-to-end runtime
 % finding]
 , but is stated here as a forward-looking scalability property of the
@@ -618,9 +618,9 @@ less than one triple and could not appear on this set. Over five seeds
 (Table~\ref{tab:finetune-5seed}; Figure~\ref{fig:finetuning}b), with the
 configuration tuned on the same test set, the 5-epoch configuration
 exceeded the base model in every seed ($\Delta F_1=+0.064$, 95\% CI
-$[0.037,0.091]$, $t(4)=6.57$, $p=0.003$), and the 3-epoch configuration
-in four of five ($+0.044$, $[-0.005,0.093]$, $p=0.066$); the two did not
-differ significantly ($+0.020$, $[-0.045,0.085]$, $p=0.446$).
+$[0.037, 0.091]$, $t(4)=6.57$, $p=0.003$), and the 3-epoch configuration
+in four of five ($+0.044$, $[-0.005, 0.093]$, $p=0.066$); the two did not
+differ significantly ($+0.020$, $[-0.045, 0.085]$, $p=0.446$).
 % [EVID-037; EVID-038; EVID-040]
 
 \begin{table}[htbp]
@@ -1382,7 +1382,7 @@ The feedback controller builds the hint that guides re-extraction from
 three blocks: missing facts (gold keys not yet
 accepted), false patterns (accepted keys not in gold), and
 under-covered predicates (fewer than two accepted observations). Every
-call site passes it the \emph{training-split gold labels}
+call site passes it the \emph{training-split gold labels}%
 % [scripts/dec003_product_probkb_run.py; src/experiment_runner.py]
 . The feedback is therefore computed against known answers, not against
 any uncertainty or disagreement internal to the knowledge base, so the
@@ -1466,14 +1466,14 @@ Properties of Equations~(1) and (2) of the main text that the main
 argument does not use directly.
 
 \begin{proposition}[Range and boundedness]
-For any non-empty finite multiset of confidences $c_1,\dots,c_n \in [0,1]$
+For any non-empty finite multiset of confidences $c_1,\dots,c_n \in [0, 1]$
 and $\lambda \in (0,1]$, $A(t) \in [0,1)$ whenever at least one $c_i < 1$,
 and $A(t) \to 1$ only in the limit $n\to\infty$ with every $c_i$ bounded
 away from $0$. Consequently $C(t) \in [0,1)$ for every functionally
 single-valued slot with $m(t) \ge 0$.
 \end{proposition}
 \begin{proof}
-Each factor $(1-\lambda c_i) \in (0,1]$ since $\lambda c_i \in [0,1]$, so
+Each factor $(1-\lambda c_i) \in (0,1]$ since $\lambda c_i \in [0, 1]$, so
 the product $\prod_i(1-\lambda c_i) \in (0,1]$ and is strictly positive
 for finite $n$; hence $A(t) = 1 - \prod_i(1-\lambda c_i) < 1$ strictly for
 every finite observation set. $A(t) \ge 0$ follows since each factor is
@@ -1578,7 +1578,7 @@ or test). This compares two forms of the same rule; it is not a
 comparison with a no-aggregation or max-merge baseline. On the 117
 triples with at least one competing value, $F_1$ decreased from $0.185$
 to $0.167$ (same run; descriptive); only 9 of these 117
-triples were correct (Section~\ref{sec:results-errors})
+triples were correct (Section~\ref{sec:results-errors})%
 % [EVID-014]
 . For single-valued predicates (12 of 13), a slot with a competing
 value cannot reach $\tau=0.88$ while the rival persists
@@ -1601,13 +1601,13 @@ the score stays below $1/(m+1)$ and never reaches $\tau=0.88$.}
 Calibration on the same 657 triples ($37.3\%$ correct) was poor:
 expected calibration error (ECE, ten equal-width bins) $=0.333$ and
 Brier score $=0.297$ (Figure~\ref{fig:reliability}; per-bin values in
-Supplementary Section~S8)
+Supplementary Section~S8)%
 % [EVID-036]
 . No triple was correct in the $0.6$--$0.7$ bin ($n=68$) or the
 $0.8$--$0.9$ bin ($n=16$). Single-valued predicates accounted for 56 of
 68 and 15 of 16 triples in these bins, with a median of zero competing
 values. In the $0.9$--$1.0$ bin ($n=114$), $86.8\%$ of triples were
-correct at a mean confidence of $0.978$
+correct at a mean confidence of $0.978$%
 % [EVID-036]
 .
 
@@ -2031,12 +2031,12 @@ from the two paths are not comparable.
 source.} The filter's rise in precision from $93.5\%$ to $100.0\%$ was
 measured with a structured source generated from the same attribute
 values as the gold triples (Section~\ref{sec:results-provenance}), so
-the structured source was never wrong
+the structured source was never wrong%
 % [EVID-029]
 . A robustness check partly mitigates this by corrupting the structured
 source at 5\%, 10\%, and 20\%: the filter's precision advantage decayed from
 $+0.991$ to $+0.823$ (95\% CI $[0.688, 0.911]$) but remained
-significant at every rate
+significant at every rate%
 % [EVID-042]
 . That corruption was random, however, and
 an independent real-world structured source may be wrong in correlated
@@ -2045,7 +2045,7 @@ ways that random corruption does not model.
 \paragraph{The feedback loop is not self-supervised.} The feedback
 controller builds its hint from the training-split gold labels: missing
 facts and false patterns are computed against the known answers
-(Section~\ref{sec:framework-feedback})
+(Section~\ref{sec:framework-feedback})%
 % [src/feedback_builder.py; src/experiment_runner.py]
 . The closed loop as implemented presupposes labelled training data,
 which exists here only because the domain is synthetic. A deployment
@@ -2056,7 +2056,7 @@ knowledge base itself, which was not built or tested.
 detects effects of $0.070$--$0.086$ absolute $F_1$ with 80\% power
 (Section~\ref{sec:results-ablation}). Smaller effects of the feedback
 controller or the probabilistic knowledge base, in either direction,
-are not ruled out
+are not ruled out%
 % [EVID-045]
 .
 
@@ -2065,7 +2065,7 @@ confound.} The closed-loop integration test used one seed (43, the best
 of three in the standalone evaluation) and compared a Llama-3.1-8B
 control with a treatment arm fine-tuned from Mistral-7B, so any
 difference between the arms cannot be attributed to fine-tuning alone
-(Section~\ref{sec:results-closedloop})
+(Section~\ref{sec:results-closedloop})%
 % [EVID-030]
 . It was not repeated across seeds or with a Llama-based adapter.
 
@@ -2076,7 +2076,7 @@ including the leakage-free run that supplies the headline fine-tuning
 result. Only the PEFT version can be recovered, from adapter metadata
 (0.21.0 for every leakage-free adapter; 0.20.0 for the earliest
 exploratory adapter). Runs after the leakage-free evaluation record
-every installed version
+every installed version%
 % [EVID-044]
 . The API-hosted extractors are fixed by model identifier alone, and
 the provider could change the model served behind an identifier.
@@ -2085,7 +2085,7 @@ the provider could change the model served behind an identifier.
 \paragraph{Unmeasured resource use.} Memory use could not be measured
 reliably, because every scale ran in a single process, and GPU
 utilisation during fine-tuning was not recorded
-(Section~\ref{sec:results-scalability})
+(Section~\ref{sec:results-scalability})%
 % [EVID-023]
 . The scalability claims cover runtime only.
 
@@ -2094,7 +2094,7 @@ scans every previously accepted candidate on each new observation,
 which is $O(N)$ per call and $O(N^2)$ cumulative
 (Supplementary Section~S3). An indexed variant with
 the same aggregation mathematics was benchmarked but not integrated
-into the pipeline
+into the pipeline%
 % [EVID-036]
 . This does not limit the scales evaluated here, where API latency
 dominates, but would at larger scale.

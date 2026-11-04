@@ -145,7 +145,7 @@ interpretation, and the limitations.
 
 \subsection{Background}
 
-\paragraph{Extraction.} Open extraction derives triples without
+\paragraph{Extraction} Open extraction derives triples without
 predefined relation types \citep{banko2007openie,liu2024openiesurvey};
 DocRED \citep{yao2019docred} and TACRED \citep{zhang2017tacred}
 standardised schema-guided evaluation. Generative
@@ -154,7 +154,7 @@ standardised schema-guided evaluation. Generative
 extractors \citep{wadden2019dygiepp,zhang2022oamine,levy2017zeroshot}
 all treat extraction as a terminal step.
 
-\paragraph{Knowledge and retrieval.} Retrieval-augmented generation,
+\paragraph{Knowledge and retrieval} Retrieval-augmented generation,
 including graph-based memories, uses retrieved evidence only at
 inference time
 \citep{lewis2020rag,guu2020realm,asai2023selfrag,gutierrez2024hipporag,edge2025graphrag}.
@@ -210,8 +210,8 @@ Sections~S15--S18.
 The rule is the aggregation step of a closed-loop system that follows
 DySECT's design (Supplementary Section~S13). For a slot with candidate
 object $t$ supported by observations with self-reported confidences
-$c_1,\dots,c_n \in [0,1]$ and shrinkage $\lambda \in (0,1]$ (default
-$\lambda=0.75$)
+$c_1,\dots,c_n \in [0, 1]$ and shrinkage $\lambda \in (0,1]$ (default
+$\lambda=0.75$)%
 % [scripts/dec003_product_probkb_run.py; matches aminnaseri2026dysect Eq. 1]
 , the \emph{conservative Noisy-OR support} is
 \begin{equation}
@@ -229,7 +229,7 @@ The form is DySECT's; here $m(t)$ counts rival values rather than
 DySECT's type-level conflicts (Section~\ref{sec:related-work-dysect}).
 For a non-functional predicate (only \texttt{has\_color} in the product
 domain), $C(t) = A(t)$. A candidate is admitted when $C(t) \ge \tau$,
-with $\tau=0.88$ in the product domain
+with $\tau=0.88$ in the product domain%
 % [configs/functional_predicates_product_domain.json; scripts/dec003_product_probkb_run.py]
 . Three properties matter here; the others, with proofs, are in
 Supplementary Section~S14.
@@ -287,7 +287,7 @@ independent corroboration, inflating $A(t)$ by the saturation property
 (Supplementary Section~S14) whether or not the claim is correct.
 \end{proposition}
 In the 200-product snapshot, 31 unstructured-only triples were observed
-2 to 21 times each by this mechanism, and all 31 were incorrect
+2 to 21 times each by this mechanism, and all 31 were incorrect%
 % [EVID-029]
 . On DocRED and BioRED the shared-source observations are of the other
 kind, duplicate emissions of one fact from a single sentence
@@ -311,7 +311,7 @@ and R3 coincide exactly when $O(t) = S(t)$.
 \subsection{Datasets}
 \label{sec:setup-datasets}
 
-\paragraph{Public corpora.} \textbf{DocRED} \citep{yao2019docred}: the
+\paragraph{Public corpora} \textbf{DocRED} \citep{yao2019docred}: the
 845 documents of the 998-document human-annotated development split
 (\texttt{thunlp/DocRED}) that contain at least one gold fact with two or
 more evidence sentences, with 6,861 sentences and 11,344 entity-level
@@ -326,7 +326,7 @@ conclusions, are in Supplementary Section~S10.
 concept pairs, eight relation types) and no evidence annotations.
 % [Decision log.md, DEC-032; EVID-047]
 
-\paragraph{Cross-document subset.} To test corroboration across
+\paragraph{Cross-document subset} To test corroboration across
 documents, a subset was built from DocRED's annotated development and
 training documents: every document containing a gold fact that also
 appears in another, a fact being identified by its relation and the
@@ -340,7 +340,7 @@ others (OTHER), never pooled. The document list was committed before any
 extraction.
 % [Decision log.md, DEC-037, DEC-038; EVID-053; outputs/dec038_crossdoc/doc_list.json]
 
-\paragraph{Product snapshots.} The rule comparison
+\paragraph{Product snapshots} The rule comparison
 (Section~\ref{sec:formal-analysis-empirical}) replays real LLM
 extractions of synthetic products from a deterministic generator
 (Supplementary Section~S1). Synthetic products give the comparison full
@@ -388,7 +388,7 @@ value between $0.80$ and $0.96$, and the public corpora use their own
 prompts (Supplementary Section~S1).
 % [EVID-021; EVID-041]
 
-\paragraph{Token-logprob confidence.} The product comparison was
+\paragraph{Token-logprob confidence} The product comparison was
 repeated with confidences from the token log-probabilities of the same
 calls: the geometric-mean probability of the subject, predicate, and
 object tokens (primary) and the joint probability of the object tokens
@@ -410,7 +410,7 @@ training products, is not comparable with recall elsewhere; CaRB uses its
 official scorer (Supplementary Section~S1).
 % [Decision log.md, DEC-031, DEC-032; EVID-041; EVID-046; EVID-047]
 
-\paragraph{Sources and corroboration.} A \emph{source} is the unit of
+\paragraph{Sources and corroboration} A \emph{source} is the unit of
 text an observation comes from: a product's structured record or
 description; on DocRED and BioRED, a sentence, or a cited sentence at
 document level; on the cross-document subset, a document. Observations
@@ -618,19 +618,19 @@ threshold (the pre-registered primary) and at $\tau=0.88$, on held-out
 subjects (35 and 92), with bootstrap intervals over subjects.
 % [EVID-041; EVID-013/014/036 (dataset A); EVID-029/030 (dataset B)]
 
-\paragraph{The ceiling holds and does no harm.} R2 admitted no contested
+\paragraph{The ceiling holds and does no harm} R2 admitted no contested
 single-valued slot on either dataset at either threshold, while max-merge
 admitted 6 and 40 at its selected thresholds and 20 and 69 at
 $\tau=0.88$, where its precision loss offset its recall gain
 (Table~\ref{tab:dec026-bootstrap-tau088}). R4, which removes the ceiling,
-admitted exactly R2's set ($F_1$ difference CI $[0,0]$), since no
+admitted exactly R2's set ($F_1$ difference CI $[0, 0]$), since no
 contested score came near the threshold (maximum $0.581$ on A and
 $0.606$ on B); R6 degenerates
 to $C(t)=1$ for uncontested slots and was below R2 on dataset A ($F_1$
 CI $[-0.087,\allowbreak -0.012]$) and not different on B (Supplementary
 Section~S2).
 
-\paragraph{Distinct-source counting (R3).} At each rule's own selected
+\paragraph{Distinct-source counting (R3)} At each rule's own selected
 threshold R3 raised $F_1$ ($+0.0101$, $[0.0028,\allowbreak 0.0222]$; $+0.0039$,
 $[0.0013,\allowbreak 0.0075]$), and at $\tau=0.88$ it raised precision on both
 datasets at exactly unchanged recall
@@ -661,7 +661,7 @@ R3$-$R2 & B & \valci{$+0.027$}{$[0.008, 0.052]$} & \valci{$0.000$}{$[0.000, 0.00
 % [EVID-041]
 \end{table}
 
-\paragraph{A stronger extractor and token-logprob confidence.} Both
+\paragraph{A stronger extractor and token-logprob confidence} Both
 product pipelines were rerun unchanged with DeepSeek-V3.2 and, as a
 reproducibility check, with Llama-3.1-8B, logging a verbalized and a
 token-logprob confidence for every observation. The pre-registered
@@ -687,7 +687,7 @@ assign nearly uniform confidence, not because of the prompted range.
 % [Decision log.md, DEC-036 (pre-registered, commit 2f3a731); EVID-052; outputs/dec036/]
 
 
-\paragraph{Outside the product domain.} On DocRED, R3 raised the
+\paragraph{Outside the product domain} On DocRED, R3 raised the
 precision of admitted triples from $0.060$ to $0.250$ with the exact key
 ($+0.190$, $[0.084,\allowbreak 0.315]$) and from $0.117$ to $0.406$ with the oracle
 key ($+0.289$, $[0.204,\allowbreak 0.384]$), by discarding 154 and 194
@@ -789,7 +789,7 @@ The account was not tested against alternatives.
 \section{Limitations}
 \label{sec:limitations}
 
-\paragraph{Synthetic products in the rule comparison.} The rule
+\paragraph{Synthetic products in the rule comparison} The rule
 comparison replays real LLM extractions of synthetic products whose
 structured records, text, and gold sets come from one generator
 (Section~\ref{sec:setup-datasets}). The domain names each fact
@@ -798,20 +798,20 @@ consistently across sources, is fully labelled, and has a fixed
 aggregation lowered $F_1$. The product numbers are results under
 favourable conditions, not estimates for deployment.
 
-\paragraph{Confidence carries little information.} The extraction prompt
+\paragraph{Confidence carries little information} The extraction prompt
 asks for a self-reported confidence between $0.80$ and $0.96$, and the
 aggregated score is poorly calibrated (ECE $=0.333$; Supplementary
-Section~S16)
+Section~S16)%
 % [EVID-036; EVID-041]
 . Token-logprob confidence was even more compressed
 (Section~\ref{sec:formal-analysis-empirical}). Neither gives the score
 much information beyond counts; a calibrated confidence was not tested.
 
-\paragraph{Model versions.} The API-hosted extractors are fixed by model
+\paragraph{Model versions} The API-hosted extractors are fixed by model
 identifier alone, and the provider could change the model served behind
 an identifier.
 
-\paragraph{The scope of distinct-source counting.} R3 acts only when the
+\paragraph{The scope of distinct-source counting} R3 acts only when the
 extractor emits the same fact more than once from a single source: on
 BioRED it raised precision for Llama-3.1-8B (138 repeats) but not for
 DeepSeek-V3.2 (6 repeats), and where the discarded repeats included
@@ -819,7 +819,7 @@ correct facts it cost recall. Its benefit depends on the extractor, and
 it does not address the scarcity of corroboration across sources.
 % [EVID-041; EVID-046; EVID-047]
 
-\paragraph{Small counts and protocol choices.} R3's precision gains rest
+\paragraph{Small counts and protocol choices} R3's precision gains rest
 on few admitted triples (on DocRED, 36 admitted and 9 correct), with
 correspondingly wide intervals and no $F_1$ difference. The main
 public-corpus runs extracted from single sentences without document
@@ -838,7 +838,7 @@ DeepSeek-V3.2 at document level on BioRED, which meets both the
 reported as standing with partial relief.
 % [EVID-046; EVID-048; Decision log.md, DEC-033; outputs/dec033_protocol/parsed_only_descriptive.json (scripts/dec033_parsed_only.py)]
 
-\paragraph{The extractors.} Llama-3.1-8B-Instruct scored $F_1=0.467$ on
+\paragraph{The extractors} Llama-3.1-8B-Instruct scored $F_1=0.467$ on
 CaRB against $0.571$ for DeepSeek-V3.2 and was below all four external
 systems on a 30-sentence subset (Section~\ref{sec:setup-models}). Every
 main-text conclusion was also tested with DeepSeek-V3.2; the largest
@@ -847,7 +847,7 @@ not. The closed-loop results in the Supplementary Material were not
 repeated with a stronger extractor.
 % [EVID-032; EVID-035]
 
-\paragraph{The cross-document subset.} The subset is built from DocRED's
+\paragraph{The cross-document subset} The subset is built from DocRED's
 own annotations. Recurrence is decided by normalised first-mention
 names, so a fact whose entities are named differently in different
 documents is not counted as recurring, and the documents are selected
@@ -857,7 +857,7 @@ and the precision gains rest on 13 to 71 admitted keys, whose intervals
 widen under document resampling.
 % [EVID-054]
 
-\paragraph{The DySECT audit.} The audit is a static reading of one
+\paragraph{The DySECT audit} The audit is a static reading of one
 released commit and the knowledge base shipped with it. The recall check
 used a different extractor and judge from DySECT's evaluation and is
 reported only by its outcome. Neither shows how DySECT behaves with other
