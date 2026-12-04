@@ -1,0 +1,19 @@
+{
+  "definition": "share of gold facts (distinct head, relation, tail per document) with 2+ gold evidence sentences; src/dec033_protocol.annotation_rate",
+  "selected_845": {
+    "documents": 845,
+    "gold_facts": 11344,
+    "facts_with_2plus_evidence_sentences": 5691,
+    "rate": 0.5016748942172073
+  },
+  "all_998_dev": {
+    "documents": 998,
+    "gold_facts": 12275,
+    "facts_with_2plus_evidence_sentences": 5691,
+    "rate": 0.4636252545824847
+  },
+  "consistency": {
+    "selected_rate_equals_dec033_annotation_rates_docred": true,
+    "excluded_documents_contribute_no_2plus_facts": true
+  }
+}
