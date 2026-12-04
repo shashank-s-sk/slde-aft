@@ -9,7 +9,8 @@ value, so a printed file:line is guaranteed to hold the plotted number.
 
   Figure 2  supplied vs realised corroboration
             outputs/dec033_protocol/analysis_result.json
-              annotation_rates.{docred,biored}; arms.*/deepseek/document.g2_verified_share
+              annotation_rates.{docred,docred_named,biored};
+              arms.*/deepseek/document.g2_verified_share
   Figure 3  F1 gap (R3 minus no aggregation) for the eight Table 1 arms
             outputs/dec033_protocol/analysis_result.json  arms.*.gap_R3, gap_R3_ci
   Figure 4  precision difference from R2 at tau = 0.88, datasets A and B
@@ -100,11 +101,6 @@ def math(s: str) -> str:
     return "$" + s.replace(" ", r"\ ").replace("%", r"\%") + "$"
 
 
-def fmt_pct(x: float) -> str:
-    v = 100 * x
-    return f"{v:.1f}%" if v >= 10 else f"{v:.2f}%"
-
-
 def save(fig, name: str) -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT_DIR / f"{name}.pdf", bbox_inches="tight", pad_inches=0.02)
@@ -125,27 +121,46 @@ def figure_2() -> None:
     corpora = [("DocRED", "docred"), ("BioRED", "biored")]
     supplied = {c: read(DEC033, ["annotation_rates", key], f, f"{c} supplied (annotation rate)")
                 for c, key in corpora}
+    # Facts whose two entities are both named in 2+ sentences of the document
+    # (src/dec033_protocol.fact_sentences, basis "comention"; any sentence,
+    # not only gold evidence sentences).
+    named = read(DEC033, ["annotation_rates", "docred_named"], f,
+                 "DocRED supplied, both entities named in 2+ sentences")
     realised = {c: read(DEC033, ["arms", f"{key}/deepseek/document", "g2_verified_share"], f,
                         f"{c} realised (DeepSeek-V3.2, document, corroborated share)")
                 for c, key in corpora}
 
-    fig, ax = plt.subplots(figsize=(WIDTH_IN, 1.55))
-    h = 0.34
-    ys = {"DocRED": 1.0, "BioRED": 0.0}
+    styles = {"supplied": ("0.82", None, "Supplied by annotations"),
+              "named": ("white", "/////", "Supplied, both entities named"),
+              "realised": ("0.15", None, "Realised by best extractor")}
+    bars = {"DocRED": [("supplied", supplied["DocRED"]), ("named", named),
+                       ("realised", realised["DocRED"])],
+            "BioRED": [("supplied", supplied["BioRED"]), ("realised", realised["BioRED"])]}
+
+    fig, ax = plt.subplots(figsize=(WIDTH_IN, 1.9))
+    h = 0.3
+    ys = {"DocRED": 1.15, "BioRED": 0.0}
+    seen = set()
     for c, y in ys.items():
-        for dy, val, colour, hatch, lab in (
-                (h / 2, supplied[c], "0.82", None, "Supplied by annotations"),
-                (-h / 2, realised[c], "0.15", None, "Realised by best extractor")):
-            ax.barh(y + dy, 100 * val, height=h, color=colour, edgecolor="black",
-                    linewidth=0.5, hatch=hatch, label=lab if c == "DocRED" else None)
-            ax.text(100 * val + 0.8, y + dy, math(fmt_pct(val)), va="center", ha="left", fontsize=7)
+        n = len(bars[c])
+        for i, (kind, val) in enumerate(bars[c]):
+            yy = y + h * ((n - 1) / 2 - i)
+            colour, hatch, lab = styles[kind]
+            ax.barh(yy, 100 * val, height=h, color=colour, edgecolor="black",
+                    linewidth=0.5, hatch=hatch, label=None if kind in seen else lab)
+            seen.add(kind)
+            # Supplied rates to one decimal, realised to two, as in the text.
+            digits = 2 if kind == "realised" else 1
+            ax.text(100 * val + 0.8, yy, math(f"{100 * val:.{digits}f}%"),
+                    va="center", ha="left", fontsize=7)
     ax.set_yticks(list(ys.values()), list(ys.keys()))
     ax.set_xlim(0, 60)
-    ax.set_ylim(-0.55, 1.55)
+    ax.set_ylim(-0.5, 1.75)
     ax.set_xlabel("Gold facts corroborated by two or more sentences (%)")
     style_axes(ax)
-    ax.legend(loc="lower right", frameon=False, fontsize=6.8, handlelength=1.2,
-              borderaxespad=0.1)
+    # In the empty band between the DocRED and BioRED bars.
+    ax.legend(loc="center right", bbox_to_anchor=(1.0, 0.57), frameon=False,
+              fontsize=6.8, handlelength=1.2, borderaxespad=0.1)
     save(fig, "Figure_2")
 
 
