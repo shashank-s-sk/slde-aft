@@ -97,3 +97,9 @@ reference_papers/
 /SLDE_AFT_Revised_Contribution_Document.docx
 /SLDE_AFT_Revised_Contribution_Document.pdf
 ~$*.docx
+
+# 2026-12-06: third-party data that was pushed earlier; no longer tracked,
+# kept locally. Obtain from the original releases (BioRED, CaRB).
+data/BioRED/BioRED/
+data/carb_dev_sample.jsonl
+data/CaRB/
