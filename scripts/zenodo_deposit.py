@@ -35,7 +35,21 @@ import requests
 
 META = Path("paper/zenodo_metadata.json")
 STATE = Path("paper/zenodo_state.json")
-EXCLUDE = [":(exclude)data/BioRED/BioRED", ":(exclude)data/carb_dev_sample.jsonl"]
+# Raw third-party corpora, third-party papers and unpublished manuscript
+# drafts. Most are untracked from 2026-12-06 on, but older commits still
+# contain them, so they are excluded by path whatever commit is archived.
+EXCLUDE = [f":(exclude){p}" for p in (
+    "data/DocRED", "data/BioRED", "data/CaRB",
+    "data/carb_dev_sample.jsonl", "data/carb_full_sample.jsonl",
+    "reference_papers",
+    "Revised_Manuscript*.docx", "SLDE.docx", "SLDE.pdf",
+    "SLDE-AFT_Section7_Results_revised.docx", "SLDE-AFT_Section7_Supplementary.docx",
+    "SLDE_AFT_Revised_Contribution_Document.docx", "SLDE_AFT_Revised_Contribution_Document.pdf",
+    "SLDE_AFT_Mathematical_Contribution_Final.pdf",
+    "paper/Revised_Manuscript_Ebada_2026-12.docx",
+    "paper/SLDE-AFT_paper_672ccbb.docx", "paper/SLDE-AFT_paper_672ccbb.pdf",
+    "paper/SLDE-AFT_supplementary_672ccbb.docx", "paper/SLDE-AFT_supplementary_672ccbb.pdf",
+)]
 
 
 def token() -> str:

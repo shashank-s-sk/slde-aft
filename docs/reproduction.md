@@ -104,8 +104,8 @@ summary, not a substitute for either.
   constraint -- it generates its own data, it does not redistribute
   any third-party dataset.
 - **CaRB**: MIT License (Data Analytics and Intelligence Research
-  (DAIR) Group, IIT Delhi, 2021) -- verified directly against
-  `data/CaRB/LICENSE` in this repository, not assumed.
+  (DAIR) Group, IIT Delhi, 2021) -- verified against `LICENSE` in the
+  CaRB repository (local copy `data/CaRB/LICENSE`; not committed here).
 - **DocRED**: obtained via the `thunlp/docred` Hugging Face mirror,
   MIT licensed (Decision log.md DEC-020) -- used in place of DocRED's
   own Google-Drive-only distribution specifically because the mirror
@@ -119,6 +119,76 @@ summary, not a substitute for either.
   and DocRED already cover open-domain and closed-schema extraction at
   no additional cost (Decision log.md DEC-021). No TACRED data exists
   anywhere in this repository.
+
+## Obtaining the third-party data
+
+Since 2026-12-06 this repository does not track DocRED, BioRED or CaRB
+data (they are listed in `.gitignore`). Download them from their
+official sources into the paths below; all paths are relative to the
+repository root, which is the working directory every script assumes.
+
+### DocRED
+
+- **Source:** the official release, https://github.com/thunlp/DocRED
+  (data links in its README). The files used here came from the
+  `thunlp/docred` Hugging Face mirror,
+  https://huggingface.co/datasets/thunlp/docred, chosen because it can
+  be scripted (Decision log DEC-020); the schema is the official one
+  (`sents`, `vertexSet`, `labels`).
+- **Expected files:**
+
+| Path | Used by |
+|---|---|
+| `data/DocRED/dev.json` (998 human-annotated documents) | `src/dec031_docred.py`, `src/dec033_protocol.py` (via `dec031_docred`), `src/datasets/docred_adapter.py`, `scripts/dec020_docred_pilot_build.py`, `scripts/dec037_docred_cross_document_check.py`, `scripts/dec038_extract.py`, `scripts/dec038_analyze.py` |
+| `data/DocRED/train_annotated.json` (3,053 documents) | `src/docred_official.py`, `scripts/dec035b_dysect_stepA.py`, `scripts/dec037_docred_cross_document_check.py`, `scripts/dec038_extract.py`, `scripts/dec038_analyze.py` |
+| `data/DocRED/rel_info.json` (relation id to name) | `src/dec031_docred.py`, `src/dec033_protocol.py` (via `dec031_docred`), `src/datasets/docred_adapter.py`, `src/docred_official.py`, `scripts/dec035b_dysect_stepA.py`, `scripts/dec037_docred_cross_document_check.py`, `scripts/dec038_analyze.py` |
+
+### BioRED
+
+- **Source:** NCBI, https://ftp.ncbi.nlm.nih.gov/pub/lu/BioRED/BIORED.zip
+- **Install:** unzip into `data/BioRED/`. The archive's top folder is
+  `BioRED/`, so this yields `data/BioRED/BioRED/`.
+- **Expected files:** `data/BioRED/BioRED/{Train,Dev,Test}.PubTator`,
+  read by `src/datasets/biored_adapter.py`, `src/dec032_biored.py` and
+  `src/dec033_protocol.py`. The archive's `.BioC.JSON` and `.BioC.XML`
+  files are not read.
+
+### CaRB
+
+- **Source:** https://github.com/dair-iitd/CaRB. The version used is
+  commit `26f02174857b4ba84ed3a3924ccff4700e1d0de5`:
+
+  ```
+  git clone https://github.com/dair-iitd/CaRB.git data/CaRB
+  git -C data/CaRB checkout 26f02174857b4ba84ed3a3924ccff4700e1d0de5
+  ```
+
+- **Expected files:** `data/CaRB/carb.py` (the official scorer, run
+  with `data/CaRB` as working directory), `data/CaRB/data/test.txt` and
+  `data/CaRB/data/gold/test.tsv`. Used by
+  `scripts/dec001_part6_build_full_sample.py`,
+  `scripts/dec001_part6_run_official_scorer.py`,
+  and `scripts/dec001_run_official_carb_scorer.py`.
+- **Derived samples:**
+  - `data/carb_full_sample.jsonl` (548 sentences): rebuilt with
+    `python -m scripts.dec001_part6_build_full_sample`. Read by
+    `scripts/dec001_part6_carb_full_scale.py` and
+    `scripts/dec001_part6_run_official_scorer.py`.
+  - `data/carb_dev_sample.jsonl` (30 sentences): no committed script
+    rebuilds it exactly (26 of its 30 sentences are in the full
+    sample). It is in the repository history and can be restored with
+    `git show 4660efd:data/carb_dev_sample.jsonl > data/carb_dev_sample.jsonl`.
+    Read by `scripts/dec001_002_carb30_comparison.py`,
+    `scripts/dec001_run_official_carb_scorer.py`,
+    `scripts/dec002_rebel_baseline.py` and
+    `scripts/dec002_sota_baselines_gpt_claude_gemini.py`.
+
+### Zenodo deposit
+
+`scripts/zenodo_deposit.py` archives a commit with `git archive` and
+excludes, by path, the third-party corpora above, `reference_papers/`
+and the unpublished manuscript drafts, so they are left out even when
+an older commit that still contains them is archived.
 
 ## What is and is not committed under `outputs/`
 
