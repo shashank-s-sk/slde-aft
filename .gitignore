@@ -81,3 +81,19 @@ outputs/dec036/replay_inputs/
 !outputs/dec037_docred_redundancy_check/
 !outputs/dec038_crossdoc/
 !outputs/docred_annotation_rates/
+
+# 2026-12-06: third-party datasets and papers are kept locally only and are
+# not redistributed (see the manuscript's data availability statement).
+data/DocRED/
+data/BioRED/BIORED.zip
+data/carb_full_sample.jsonl
+reference_papers/
+
+# 2026-12-06: unpublished manuscript drafts stay local (not in the public repo).
+/Revised_Manuscript*.docx
+/SLDE.docx
+/SLDE-AFT_Section7_Results_revised.docx
+/SLDE-AFT_Section7_Supplementary.docx
+/SLDE_AFT_Revised_Contribution_Document.docx
+/SLDE_AFT_Revised_Contribution_Document.pdf
+~$*.docx
